@@ -293,8 +293,6 @@ details.tv summary{cursor:pointer;font-size:13px;color:var(--g700);font-weight:6
 .exap button{border-color:#f2c94c;background:#fff8e1;color:#6b4500}
 .thumbs img.ex{outline:3px solid var(--sun);outline-offset:-3px;opacity:.85}
 .thumbs img.ex.on{outline:none;border-color:var(--lime);opacity:1;box-shadow:0 0 0 3px var(--sun)}
-.exflag{position:absolute;top:6px;right:6px;z-index:2;background:rgba(255,241,199,.94);color:#5a3d00;border:1px solid #f2c94c;
-  border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700;line-height:1.5;box-shadow:0 2px 6px rgba(0,0,0,.25);pointer-events:none}
 .exinfo-line{color:#ffd76a;font-weight:600}
 .viewer.pfs{position:fixed;inset:0;z-index:100;border-radius:0;display:flex;flex-direction:column;justify-content:center;
   padding:max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left))}
@@ -311,7 +309,6 @@ body.noscroll .topbar{visibility:hidden}
   .exintro .exinfo{grid-template-columns:repeat(2,1fr)}
   .examstrip{font-size:12px;padding:6px 8px;gap:4px 6px}
   .examstrip .es-t{width:100%;text-align:center}
-  .exflag{font-size:10px;padding:1px 7px;top:4px;right:4px}
   #dv-uf,#dv-self{flex:1 1 100%}
   .seg{border-radius:16px}
   #ex-tab{display:flex;width:100%}
@@ -402,7 +399,7 @@ window.ASSETS={"slides":{"uf1_01":"data:image/webp;base64,UklGRoK1AABXRUJQVlA4WA
 ;
 window.APP_QR="<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"222\" height=\"222\" class=\"segno\"><path transform=\"scale(6)\" class=\"qrline\" stroke=\"#163d26\" d=\"M2 2.5h7m6 0h1m4 0h4m1 0h1m2 0h7m-33 1h1m5 0h1m2 0h1m1 0h6m1 0h1m1 0h3m1 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h3m2 0h1m2 0h4m3 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m4 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h3m1 0h1m1 0h5m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h2m1 0h6m1 0h1m3 0h1m1 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h5m1 0h2m4 0h3m-23 1h1m1 0h5m2 0h1m2 0h4m1 0h1m4 0h1m1 0h1m1 0h5m-31 1h2m3 0h1m2 0h3m1 0h1m1 0h1m1 0h1m2 0h2m2 0h1m2 0h2m1 0h2m1 0h1m-33 1h1m1 0h1m1 0h3m1 0h1m1 0h3m2 0h2m5 0h1m5 0h1m1 0h2m-31 1h1m1 0h1m3 0h5m2 0h2m2 0h4m2 0h3m1 0h4m-32 1h12m5 0h3m2 0h2m4 0h2m1 0h1m-32 1h1m3 0h1m3 0h2m2 0h5m1 0h4m1 0h1m2 0h1m2 0h4m-30 1h1m2 0h1m5 0h3m5 0h2m3 0h2m2 0h1m1 0h1m-31 1h2m1 0h2m3 0h1m1 0h1m1 0h1m2 0h1m1 0h1m2 0h7m1 0h2m-31 1h1m4 0h4m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2m1 0h3m2 0h1m-33 1h2m3 0h1m2 0h1m5 0h1m1 0h4m3 0h1m2 0h2m1 0h2m1 0h1m-32 1h1m2 0h1m1 0h7m2 0h1m1 0h1m3 0h1m2 0h5m1 0h2m-29 1h1m1 0h1m2 0h2m1 0h4m1 0h1m2 0h5m1 0h1m1 0h4m1 0h1m-33 1h2m2 0h4m2 0h1m1 0h3m1 0h1m1 0h2m2 0h1m2 0h1m1 0h3m-30 1h1m4 0h1m1 0h3m2 0h1m1 0h2m1 0h5m1 0h1m1 0h2m2 0h2m1 0h1m-33 1h1m1 0h2m1 0h2m1 0h4m3 0h2m1 0h1m6 0h1m1 0h1m1 0h3m-32 1h1m1 0h1m1 0h2m1 0h1m1 0h3m2 0h2m2 0h1m1 0h2m1 0h1m5 0h4m-33 1h1m4 0h2m3 0h1m1 0h2m1 0h1m1 0h1m1 0h1m2 0h7m2 0h1m-24 1h2m3 0h2m4 0h6m3 0h1m1 0h3m-33 1h7m2 0h1m3 0h1m1 0h1m2 0h1m1 0h1m2 0h2m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h1m2 0h1m2 0h1m3 0h1m2 0h1m1 0h2m3 0h3m-31 1h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h1m2 0h1m3 0h1m1 0h6m-30 1h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h3m1 0h4m1 0h3m2 0h2m1 0h2m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m6 0h1m3 0h1m1 0h2m-28 1h1m5 0h1m7 0h1m1 0h1m4 0h2m5 0h3m-31 1h7m1 0h3m2 0h1m3 0h1m1 0h1m2 0h6m1 0h1m1 0h1\"/></svg>\n";
 ;
-window.APP_VERSION="18/12/2026 11:13";
+window.APP_VERSION="18/12/2026 11:25";
 ;
 /* Unidades formativas: título, nº de diapositivas, índice de apartados (diapositiva de inicio) y resumen de conceptos clave. */
 window.TEMARIO = [
@@ -2444,7 +2441,6 @@ function renderTemario(arg){
   <section class="viewer" id="viewer" style="margin-top:18px">
     <div class="stage">
       <img class="slide" id="tv-img" alt="Diapositiva">
-      <div class="exflag hidden" id="tv-ex"></div>
       <button class="navb p" id="tv-prev" title="Anterior (←)">‹</button>
       <button class="navb n" id="tv-next" title="Siguiente (→)">›</button>
     </div>
@@ -2490,9 +2486,7 @@ function showSlide(k){
   TV.k = Math.max(1, Math.min(t.slides, k));
   $("#tv-img").src = slideSrc(TV.uf, TV.k);
   $("#tv-count").textContent = `Diapositiva ${TV.k} de ${t.slides}`;
-  const ex = EXS[TV.uf + ":" + TV.k], fl = $("#tv-ex");
-  fl.classList.toggle("hidden", !ex);
-  if (ex) fl.textContent = "⭐ Examen";
+  const ex = EXS[TV.uf + ":" + TV.k];
   $("#tv-exinfo").textContent = ex ? "⭐ De examen: " + ex.join(" · ") : "";
   $$("#tv-thumbs img").forEach(im => im.classList.toggle("on", +im.dataset.k === TV.k));
   const on = $("#tv-thumbs img.on"); if (on) on.scrollIntoView({block:"nearest", inline:"center", behavior:"smooth"});

@@ -915,7 +915,6 @@ function renderTemario(arg){
   <section class="viewer" id="viewer" style="margin-top:18px">
     <div class="stage">
       <img class="slide" id="tv-img" alt="Diapositiva">
-      <div class="exflag hidden" id="tv-ex"></div>
       <button class="navb p" id="tv-prev" title="Anterior (←)">‹</button>
       <button class="navb n" id="tv-next" title="Siguiente (→)">›</button>
     </div>
@@ -961,9 +960,7 @@ function showSlide(k){
   TV.k = Math.max(1, Math.min(t.slides, k));
   $("#tv-img").src = slideSrc(TV.uf, TV.k);
   $("#tv-count").textContent = `Diapositiva ${TV.k} de ${t.slides}`;
-  const ex = EXS[TV.uf + ":" + TV.k], fl = $("#tv-ex");
-  fl.classList.toggle("hidden", !ex);
-  if (ex) fl.textContent = "⭐ Examen";
+  const ex = EXS[TV.uf + ":" + TV.k];
   $("#tv-exinfo").textContent = ex ? "⭐ De examen: " + ex.join(" · ") : "";
   $$("#tv-thumbs img").forEach(im => im.classList.toggle("on", +im.dataset.k === TV.k));
   const on = $("#tv-thumbs img.on"); if (on) on.scrollIntoView({block:"nearest", inline:"center", behavior:"smooth"});
