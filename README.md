@@ -4,7 +4,7 @@
 
 # Preguntas test y de desarrollo de Sostenibilidad
 
-App de estudio para **Sostenibilidad aplicada al sistema productivo** (Temas 1–6): tests con corrección, preguntas de desarrollo, contenidos de examen, temario con diapositivas y estadísticas.
+App de estudio para **Sostenibilidad aplicada al sistema productivo**, módulo del Grado Superior de Formación Profesional de **Técnico Superior en Desarrollo de Aplicaciones Web (DAW)** (Temas 1–6): tests con corrección, preguntas de desarrollo, contenidos de examen, temario con diapositivas y estadísticas.
 
 ### 👉 [**Abrir la app**](https://davidgabsan.github.io/preguntas-sostenibilidad/) 👈
 
