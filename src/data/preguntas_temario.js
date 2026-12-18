@@ -1,9 +1,9 @@
-/* Preguntas tipo test sobre el temario UF1–UF6, redactadas para esta app.
+/* Preguntas tipo test sobre el temario Temas 1–6, redactadas para esta app.
    Cubren los mismos conceptos que se trabajan en clase, pero con enunciados y opciones propios.
-   Campos: id, uf, n (orden dentro de la UF), q (enunciado), o (opciones a-d), a (índice correcto),
-   e (explicación breve), s (diapositiva de resumen de la UF donde se explica), img (opcional). */
+   Campos: id, uf, n (orden dentro del tema), q (enunciado), o (opciones a-d), a (índice correcto),
+   e (explicación breve), s (diapositiva de resumen del tema donde se explica), img (opcional). */
 window.PREGUNTAS_TEMARIO = [
-/* ============ UF1 ============ */
+/* ============ Tema 1 ============ */
 {id:"T1-02",uf:1,n:2,q:"¿Sobre qué tres elementos descansa la idea de sostenibilidad?",
  o:["Industrialización, consumo y medio ambiente.","Progreso económico, justicia social y cuidado del medio ambiente.","Medio ambiente, aprovechamiento de recursos y justicia social.","Justicia social y progreso económico, sin más."],a:1,
  e:"La sostenibilidad se apoya en la relación entre crecimiento económico, equidad social y protección ambiental: las tres dimensiones a la vez.",s:2},
@@ -62,7 +62,7 @@ window.PREGUNTAS_TEMARIO = [
  o:["La Agenda 2030.","El Pacto Verde Europeo.","Los ODS europeos.","El Protocolo de Kioto."],a:1,
  e:"El Pacto Verde Europeo busca la neutralidad de emisiones de carbono de la UE en 2050.",s:11},
 
-/* ============ UF2 ============ */
+/* ============ Tema 2 ============ */
 {id:"T2-01",uf:2,n:1,q:"¿Para qué sirven los indicadores asociados a las metas de los ODS?",
  o:["Para saber cuánto se ha avanzado en cada meta.","Para decidir qué metas son más importantes.","Para anunciar que una meta está cumplida.","Para sustituir a las metas."],a:0,
  e:"Cada meta tiene indicadores que miden la distancia a la meta y permiten conocer el grado de cumplimiento de los ODS de un país.",s:5},
@@ -76,7 +76,7 @@ window.PREGUNTAS_TEMARIO = [
  o:["El Protocolo de Kioto.","El Acuerdo de París.","El Pacto Verde Europeo.","El Marco de Sendai."],a:3,
  e:"El Marco de Sendai (2015-2030) reduce, previene y responde a riesgos de desastres. París: calentamiento < 2 °C. Kioto (1997): comercio de derechos de emisión.",s:9},
 
-/* ============ UF3 ============ */
+/* ============ Tema 3 ============ */
 {id:"T3-01",uf:3,n:1,q:"¿Cómo se llama el conjunto de organizaciones privadas que no persiguen beneficio económico, como ONG, asociaciones o fundaciones?",
  o:["Tercer sector.","Sector público.","Empresas privadas.","Economía sumergida."],a:0,
  e:"Hay 3 tipos de organizaciones: empresas, Administraciones Públicas y tercer sector (privadas sin ánimo de lucro: ONG, asociaciones, fundaciones).",s:2},
@@ -93,7 +93,7 @@ window.PREGUNTAS_TEMARIO = [
  o:["Las normas ISO 14001.","Las Normas Europeas de Información sobre Sostenibilidad (NEIS).","Las Normas Internacionales de Contabilidad (NIC).","Las normas UNE de gestión ambiental."],a:1,
  e:"Se elabora con las NEIS, que regulan la información sobre incidencias, riesgos y oportunidades ASG (E1-E4, S1-S4, G1).",s:8},
 
-/* ============ UF4 ============ */
+/* ============ Tema 4 ============ */
 {id:"T4-01",uf:4,n:1,q:"¿En qué modelo productivo cada etapa de la vida del producto solo enlaza con la anterior y con la siguiente?",
  o:["Modelo circular.","Modelo lineal.","Ecodiseño.","Producción limpia."],a:1,
  e:"En el modelo lineal cada fase solo se conecta con la anterior y la siguiente; el producto pierde su valor al desecharse.",s:2},
@@ -119,7 +119,7 @@ window.PREGUNTAS_TEMARIO = [
  o:["Combinar el mayor número posible de materiales.","Volver a usar componentes.","Comprar a proveedores lejanos.","Añadir más etapas de fabricación."],a:1,
  e:"La reutilización de componentes es un principio (optimización del fin de vida). El ecodiseño pide la menor variedad de materiales, proveedores locales y menos procesos.",s:11},
 
-/* ============ UF5 ============ */
+/* ============ Tema 5 ============ */
 {id:"T5-02",uf:5,n:2,q:"¿Qué pasos sigue una empresa para comprobar si avanza hacia sus metas de sostenibilidad?",
  o:["Fijar objetivos, revisar si se cumplen y publicarlo.","Estudiar los ODS, trabajar en ellos y sacar conclusiones.","Fijar objetivos, elegir indicadores clave y establecer metas.","Elegir metas para cada ODS y evaluarlas."],a:2,
  e:"El proceso tiene 3 fases: 1) fijación de objetivos, 2) selección de indicadores clave de desempeño, 3) establecimiento de metas a alcanzar.",s:2},
@@ -163,7 +163,7 @@ window.PREGUNTAS_TEMARIO = [
  o:["Las organizaciones normalizadoras.","Las entidades certificadoras.","Las consultorías medioambientales.","Las agencias de calificación ambiental."],a:0,
  e:"Organizaciones normalizadoras: ISO (internacional) y UNE (española) crean normas/estándares para procesos.",s:8},
 
-/* ============ UF6 ============ */
+/* ============ Tema 6 ============ */
 {id:"T6-01",uf:6,n:1,q:"¿Qué documento informa a la autoridad sobre cómo evolucionan ciertos aspectos ASG de la empresa?",
  o:["El plan de sostenibilidad.","El estado no financiero.","El informe de impacto ambiental.","La memoria de sostenibilidad."],a:1,
  e:"Estado no financiero: da cuenta a la autoridad de la evolución de determinados aspectos ASG.",s:3},

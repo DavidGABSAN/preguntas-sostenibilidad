@@ -71,9 +71,9 @@
   /* Barras horizontales (un solo color, magnitud 0–100). rows: [{label, value|null, tip}] */
   function barsH(container, rows, opt){
     opt = opt || {};
-    const W = Math.max(300, Math.round(container.clientWidth || 680)), rowH = 36, L = Math.round(Math.min(210, W * 0.42)), R = 48, T = 6;
+    const W = Math.max(300, Math.round(container.clientWidth || 680)), rowH = 36, L = (W < 480 && rows.every(r => r.short)) ? 64 : Math.round(Math.min(210, W * 0.42)), R = 48, T = 6;
     const H = T + rows.length * rowH + 22;
-    const s = svg(W, H, opt.aria || "Porcentaje por unidad");
+    const s = svg(W, H, opt.aria || "Porcentaje por tema");
     const iw = W - L - R, max = opt.max || 100;
     [0, 25, 50, 75, 100].forEach(v => {
       const xx = L + (v / max) * iw;
@@ -82,7 +82,7 @@
     });
     rows.forEach((r, i) => {
       const yy = T + i * rowH, bh = 16, by = yy + (rowH - bh) / 2;
-      txt(s, L - 10, by + 12, r.label, {"text-anchor":"end", fill:C.ink, "font-size":12.5});
+      txt(s, L - 10, by + 12, (W < 480 && r.short) ? r.short : r.label, {"text-anchor":"end", fill:C.ink, "font-size":12.5});
       const g = el("g", {"data-tip": r.tip || ""}, s);
       el("rect", {x:L-4, y:yy+2, width:iw+R, height:rowH-4, fill:"transparent"}, g);
       if (r.value == null){ txt(g, L + 6, by + 12, "sin datos", {fill:C.axis, "font-size":11.5, "font-style":"italic"}); return; }
@@ -96,13 +96,13 @@
   /* Barras apiladas 100% (aciertos / fallos / en blanco). rows: [{label, c, w, b}] */
   function stack(container, rows, opt){
     opt = opt || {};
-    const W = Math.max(300, Math.round(container.clientWidth || 680)), rowH = 36, L = Math.round(Math.min(210, W * 0.42)), R = 6, T = 6;
+    const W = Math.max(300, Math.round(container.clientWidth || 680)), rowH = 36, L = (W < 480 && rows.every(r => r.short)) ? 64 : Math.round(Math.min(210, W * 0.42)), R = 6, T = 6;
     const H = T + rows.length * rowH + 6;
     const s = svg(W, H, opt.aria || "Aciertos, fallos y en blanco");
     const iw = W - L - R;
     rows.forEach((r, i) => {
       const yy = T + i * rowH, bh = 18, by = yy + (rowH - bh) / 2;
-      txt(s, L - 10, by + 13, r.label, {"text-anchor":"end", fill:C.ink, "font-size":12.5});
+      txt(s, L - 10, by + 13, (W < 480 && r.short) ? r.short : r.label, {"text-anchor":"end", fill:C.ink, "font-size":12.5});
       const tot = r.c + r.w + r.b;
       if (!tot){ txt(s, L + 6, by + 13, "sin datos", {fill:C.axis, "font-size":11.5, "font-style":"italic"}); return; }
       const parts = [["c", C.ok, "Aciertos"], ["w", C.bad, "Fallos"], ["b", C.blank, "En blanco"]].filter(p => r[p[0]] > 0);

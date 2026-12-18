@@ -1,7 +1,7 @@
-/* Preguntas generadas por IA siguiendo el temario (diapositivas UF1–UF6).
+/* Preguntas generadas por IA siguiendo el temario (diapositivas Temas 1–6).
    Formato: 4 alternativas, una sola correcta. */
 window.PREGUNTAS_IA = [
-/* ============ UF1 · La sostenibilidad y sus retos ============ */
+/* ============ Tema 1 · La sostenibilidad y sus retos ============ */
 {id:"I1-01",uf:1,q:"Según el temario, un ecosistema está en equilibrio cuando…",
  o:["Sus especies no interactúan entre sí.","La relación entre sus especies permite la existencia, el desarrollo y la evolución de todas ellas.","Una especie domina sobre las demás.","No recibe ningún residuo de la actividad humana."],a:1,
  e:"Un ecosistema está en equilibrio cuando la relación entre sus especies permite la existencia, el desarrollo y la evolución de todas ellas.",s:3},
@@ -57,7 +57,7 @@ window.PREGUNTAS_IA = [
  o:["Habrá más horas de luz.","Aumentará la climatización, justo cuando menos energía eólica e hidráulica se produce.","Habrá más industria.","Se prohibirán las renovables."],a:1,
  e:"Disponibilidad y uso de energía: más climatización en verano, época en la que se produce menos energía eólica e hidráulica.",s:8},
 
-/* ============ UF2 · Las metas de la sostenibilidad: los ODS ============ */
+/* ============ Tema 2 · Las metas de la sostenibilidad: los ODS ============ */
 {id:"I2-01",uf:2,q:"¿En qué año nacieron la Agenda 2030 y los ODS en la ONU?",
  o:["1997","2005","2015","2030"],a:2,
  e:"En 2015 la ONU asumió coordinar los esfuerzos de todos los países y nacieron la Agenda 2030 y los ODS.",s:2},
@@ -113,7 +113,7 @@ window.PREGUNTAS_IA = [
  o:["3, 11 y 13.","1, 2 y 5.","7, 12 y 14.","4, 8 y 10."],a:0,
  e:"Principales: ODS 3 (salud), 11 (ciudades sostenibles) y 13 (acción por el clima); con relevancia también 6, 9 y 16.",s:7},
 
-/* ============ UF3 · Empresa y medio ambiente: aspectos ASG ============ */
+/* ============ Tema 3 · Empresa y medio ambiente: aspectos ASG ============ */
 {id:"I3-01",uf:3,q:"¿Qué significan las siglas ASG?",
  o:["Ahorro, Sostenibilidad y Gestión.","Ambientales, Sociales y de Gobernanza.","Agua, Suelo y Gases.","Acción Social Global."],a:1,
  e:"ASG = aspectos Ambientales, Sociales y de Gobernanza (buen gobierno).",s:6},
@@ -169,7 +169,7 @@ window.PREGUNTAS_IA = [
  o:["Competencia leal.","Rentabilidad y seguridad.","Respeto a los principios éticos.","Ingresos y prestigio profesional."],a:0,
  e:"La competencia espera competencia leal, aporta cooperación ocasional y su riesgo es arrebatarle clientes.",s:5},
 
-/* ============ UF4 · Diseño y producción sostenible ============ */
+/* ============ Tema 4 · Diseño y producción sostenible ============ */
 {id:"I4-01",uf:4,q:"¿Cuál es el orden correcto de las fases del ciclo de vida del producto?",
  o:["Diseño, aprovisionamiento, producción, consumo, distribución, desecho.","Aprovisionamiento, diseño, producción, distribución, consumo, desecho.","Producción, diseño, distribución, consumo, desecho, aprovisionamiento.","Aprovisionamiento, producción, diseño, consumo, distribución, desecho."],a:1,
  e:"Las seis fases son: aprovisionamiento, diseño, producción, distribución, consumo y desecho.",s:2},
@@ -228,7 +228,7 @@ window.PREGUNTAS_IA = [
  o:["Optimización de la vida útil.","Optimización del fin de vida.","Reducción de elementos.","Optimización de la producción."],a:1,
  e:"Optimización del fin de vida: sencillez de desmontaje y separación, reciclaje, reutilización y recuperación energética.",s:11},
 
-/* ============ UF5 · Midiendo la sostenibilidad ============ */
+/* ============ Tema 5 · Midiendo la sostenibilidad ============ */
 {id:"I5-01",uf:5,q:"Las cuatro fases para generar un indicador de desempeño e incorporarlo al sistema de gestión ambiental son…",
  o:["Definición del indicador, establecimiento de una fórmula, establecimiento del nivel al que queremos llegar y seguimiento.","Planificación, ejecución, control y cierre.","Recogida de datos, generación de opciones, análisis de viabilidad e implementación.","Objetivos, indicadores, metas y publicación."],a:0,
  e:"Fases: 1 definición del indicador, 2 fórmula para calcularlo, 3 nivel al que queremos llegar, 4 seguimiento del indicador.",s:3},
@@ -284,7 +284,7 @@ window.PREGUNTAS_IA = [
  o:["Define la variable a medir.","Interpreta el indicador comparando su valor con los valores de referencia, evaluando el desempeño y la idoneidad del indicador.","Fija la meta.","Elige la fórmula de cálculo."],a:1,
  e:"Se interpreta el indicador frente a los valores de referencia; permite evaluar el desempeño y la idoneidad del indicador en el tiempo.",s:3},
 
-/* ============ UF6 · El plan de sostenibilidad y otros documentos ============ */
+/* ============ Tema 6 · El plan de sostenibilidad y otros documentos ============ */
 {id:"I6-01",uf:6,q:"¿Cuál de las siguientes NO es una norma que regula la elaboración del estado no financiero según el temario?",
  o:["Global Reporting Initiative (GRI).","Directiva 2022/2464 de Informes de Sostenibilidad Empresarial.","Ley 11/2018 de Información no Financiera y Diversidad.","Norma ISO 9001 de calidad."],a:3,
  e:"Normas citadas: GRI, Directiva 2022/2464, NEIS y Ley 11/2018. La ISO 9001 (calidad) no aparece.",s:2},

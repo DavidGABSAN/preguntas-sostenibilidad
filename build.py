@@ -22,7 +22,7 @@ SINGLE = "Preguntas_Sostenibilidad.html"
 APP_URL = "https://davidgabsan.github.io/preguntas-sostenibilidad/"
 NAME = "Preguntas test y de desarrollo de Sostenibilidad"
 SHORT = "Sostenibilidad"
-DESC = "Tests y preguntas de desarrollo de Sostenibilidad aplicada al sistema productivo (UF1–UF6), con corrección, estadísticas y temario."
+DESC = "Tests y preguntas de desarrollo de Sostenibilidad aplicada al sistema productivo (Temas 1–6), con corrección, estadísticas y temario."
 THEME, BG = "#163d26", "#eef7ec"
 
 

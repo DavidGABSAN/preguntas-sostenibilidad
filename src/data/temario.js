@@ -1,4 +1,4 @@
-/* Unidades formativas: título, nº de diapositivas, índice de apartados (diapositiva de inicio) y resumen de conceptos clave. */
+/* Temas: título, nº de diapositivas, índice de apartados (diapositiva de inicio) y resumen de conceptos clave. */
 window.TEMARIO = [
 {uf:1,titulo:"La sostenibilidad y sus retos",icono:"🌍",slides:11,
  apartados:[["¿Qué es la sostenibilidad?",2],["¿Qué es un ecosistema?",3],["Los ecosistemas: fuentes y sumideros",4],["Huella ecológica, huella de carbono y biocapacidad",5],["Los tres pilares del desarrollo sostenible",6],["Cambio climático y retos del desarrollo sostenible",7],["Consecuencias del cambio climático para las empresas",8],["Desandar el camino del cambio climático",9],["Descarbonizar y desmaterializar",10],["ODS, Agenda 2030 y Pacto Verde Europeo",11]],

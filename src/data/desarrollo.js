@@ -1,6 +1,6 @@
 /* Preguntas de desarrollo, redactadas para esta app a partir de los contenidos del temario.
    grupo "examen": temas que pueden caer en las preguntas de desarrollo del examen.
-   grupo "cuestionario": preguntas abiertas de repaso por unidad formativa.
+   grupo "cuestionario": preguntas abiertas de repaso por tema.
    tipo: "abierta" (texto libre, corrección por conceptos clave) · "huecos" (rellenar) · "lista" (fases en orden).
    claves: lista de conceptos; cada concepto es un array de variantes aceptadas (sin tildes, minúsculas).
    min: nº de conceptos necesarios para considerarla completa (por defecto, todos). */
@@ -64,7 +64,7 @@ window.DESARROLLO = [
  modelo:"Para obtener beneficios, los propietarios necesitan contratar personal, comprar a proveedores, financiarse con bancos y conseguir clientes, que también se disputa la competencia. Todo ello repercute en la sociedad y en las Administraciones Públicas, que fijan las normas y vigilan su cumplimiento.\n• Internos: propiedad, dirección y plantilla.\n• Externos: proveedores, entidades de crédito, clientes, competencia, Administraciones Públicas y sociedad o comunidad.",
  claves:[["propietario","propiedad","accionistas"],["trabajadores","plantilla","personal"],["proveedores"],["entidades financieras","entidades de credito","bancos"],["clientes"],["competencia"],["sociedad","comunidad"],["administraciones publicas","administracion"]],min:6},
 {id:"D-20",grupo:"examen",uf:3,n:20,tipo:"abierta",q:"Respecto a los clientes como grupo de interés, explica:\n· Qué esperan de la empresa\n· Qué le aportan\n· Qué riesgos o impactos negativos pueden causarle",
- modelo:"• Qué esperan: el mejor producto posible al menor precio posible.\n• Qué aportan: compran sus productos y hablan bien de ella (opiniones positivas).\n• Riesgos: que dejen de comprar y que difundan opiniones negativas.\nConsejo: este mismo esquema puede preguntarse de cualquier grupo (propiedad, dirección, plantilla, proveedores, entidades de crédito, competencia, AA. PP. y sociedad); repásalos todos en la UF3.",
+ modelo:"• Qué esperan: el mejor producto posible al menor precio posible.\n• Qué aportan: compran sus productos y hablan bien de ella (opiniones positivas).\n• Riesgos: que dejen de comprar y que difundan opiniones negativas.\nConsejo: este mismo esquema puede preguntarse de cualquier grupo (propiedad, dirección, plantilla, proveedores, entidades de crédito, competencia, AA. PP. y sociedad); repásalos todos en el Tema 3.",
  claves:[["mejor producto"],["menor precio"],["compran","comprar"],["opiniones positivas","hablan bien"],["dejar de comprar","dejen de comprar"],["opiniones negativas"]],min:5},
 {id:"D-23",grupo:"examen",uf:3,n:23,tipo:"abierta",q:"Explica dos ventajas que obtiene una empresa al integrar criterios ASG (ambientales, sociales y de gobernanza).",
  modelo:"Integrar los criterios ASG mejora el impacto de la empresa en su entorno social y ambiental, y eso le reporta:\n• Más facilidad para financiarse: inversores y organismos públicos tienen cada vez más en cuenta los criterios ASG.\n• Mejor imagen de marca: gana reputación ante clientes y proveedores.\n• Atraer y retener talento: la plantilla se motiva más si la empresa es responsable.\nEn conjunto, todo ello favorece la rentabilidad a largo plazo: ahorro de costes, menos riesgos y más ingresos.",
@@ -124,7 +124,7 @@ window.DESARROLLO = [
  modelo:"Es un documento que prepara el promotor de un proyecto, obra o actividad con toda la información necesaria para valorar sus posibles efectos sobre el medio ambiente y decidir cómo evitarlos, reducirlos o compensarlos.\nLo valora la autoridad ambiental (actualmente el Ministerio para la Transición Ecológica), que, tras estudiarlo, emite la declaración de impacto ambiental.",
  claves:[["promotor"],["proyecto","obra","actividad"],["impactos medioambientales","impactos","efectos"],["evitar","minimizar","compensar","reducir"],["autoridad medioambiental","autoridad ambiental","ministerio"],["declaracion de impacto ambiental","declaracion"]],min:5},
 
-/* ---------------- PREGUNTAS ABIERTAS DE REPASO POR UF ---------------- */
+/* ---------------- PREGUNTAS ABIERTAS DE REPASO POR TEMA ---------------- */
 {id:"C1-01",grupo:"cuestionario",uf:1,n:1,tipo:"abierta",q:"Define con tus palabras la sostenibilidad.",
  modelo:"Cubrir las necesidades de hoy sin poner en peligro que las generaciones futuras puedan cubrir las suyas.",
  claves:[["necesidades del presente","necesidades presentes","necesidades de hoy","necesidades actuales","satisfacer las necesidades","cubrir las necesidades"],["futuras generaciones","generaciones futuras"],["sin comprometer","comprometer","sin poner en peligro","poner en peligro","sin poner en riesgo"]],min:3},

@@ -67,12 +67,12 @@ const d = noEmoji(D[N - 1]);
 const EXT = {}; window.EXAMEN.forEach(u => u.contenidos.forEach(c => EXT[c.id] = c.titulo));
 const s = document.getElementById("s");
 const leaf = `<svg class="leaf" viewBox="0 0 64 64"><path d="M14 50 C 9 30 27 13 52 12 C 52 36 36 52 14 50 Z" fill="#9cd660"/><path d="M14 50 C 9 30 27 13 52 12 C 40 24 26 38 14 50 Z" fill="#b9e878"/><path d="M11 54 L 16 48 M16 48 C 26 37 38 25 50 14 M24 39 l-5-8 M24 39 l9 1 M32 31 l-3-9 M32 31 l9 0 M40 23 l-1-6 M40 23 l6 0" stroke="#2e6e28" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
-const foot = `<div class="foot"><span>Resumen de estudio · Sostenibilidad aplicada al sistema productivo</span><span>UF${UF} · ${N} / ${D.length}</span></div>`;
+const foot = `<div class="foot"><span>Resumen de estudio · Sostenibilidad aplicada al sistema productivo</span><span>Tema ${UF} · ${N} / ${D.length}</span></div>`;
 const pts = a => a && a.length ? `<ul class="pts">${a.map(x => `<li>${x}</li>`).join("")}</ul>` : "";
 const nota = d.nota ? `<div class="nota"><b>Para el examen:</b> ${d.nota}</div>` : "";
 if (d.tipo === "portada"){
   s.classList.add("cover");
-  s.innerHTML = `<div class="big">UF${UF}</div><div class="ct">${d.t}</div><div class="sub">Lo más importante para el examen</div>
+  s.innerHTML = `<div class="big">Tema ${UF}</div><div class="ct">${d.t}</div><div class="sub">Lo más importante para el examen</div>
     <ul>${d.temas.map(x => `<li>${x}</li>`).join("")}</ul>${leaf}${foot}`;
 } else {
   let body = d.intro ? `<div class="intro">${d.intro}</div>` : "";
@@ -94,7 +94,7 @@ if (d.tipo === "portada"){
   body += nota;
   const ex = (d.ex || []).length ? `<span class="exam">★ Contenido de examen</span>` : "";
   s.innerHTML = `<div class="deco" style="width:300px;height:300px;right:-90px;top:-110px"></div><div class="deco" style="width:180px;height:180px;left:-70px;bottom:-60px;transform:rotate(90deg)"></div>
-    <div class="head"><span class="uf">UF${UF}</span><span class="uft">${T.titulo}</span>${ex}</div><h1>${d.t}</h1><div class="body" id="b">${body}</div>${foot}`;
+    <div class="head"><span class="uf">Tema ${UF}</span><span class="uft">${T.titulo}</span>${ex}</div><h1>${d.t}</h1><div class="body" id="b">${body}</div>${foot}`;
   const b = document.getElementById("b"), h1 = s.querySelector("h1");
   const fits = () => { b.style.top = (h1.offsetTop + h1.offsetHeight + 18) + "px"; return b.scrollHeight <= b.clientHeight + 1; };
   // Ajuste automático: letra lo más grande posible (hasta ×1,4) sin que el contenido se salga

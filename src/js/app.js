@@ -14,7 +14,7 @@ const DEV = window.DESARROLLO;
 const UFS = [1,2,3,4,5,6];
 const LET = ["a","b","c","d"];
 const ufInfo = uf => TEMARIO.find(t => t.uf === uf);
-const ufLabel = uf => `UF${uf}. ${ufInfo(uf).titulo}`;
+const ufLabel = uf => `Tema ${uf}. ${ufInfo(uf).titulo}`;
 
 /* ---------- Contenidos de examen (propuestos por la profesora) ---------- */
 const EXI = window.EXAMEN_INFO;
@@ -175,7 +175,7 @@ function renderHome(){
   <section class="hero">
     <div class="deco">🌳</div>
     <h1>Preguntas test y de desarrollo de Sostenibilidad</h1>
-    <p>Practica con preguntas tipo test de las 6 unidades formativas, preguntas extra generadas siguiendo el temario, preguntas de desarrollo y repaso con diapositivas de resumen.</p>
+    <p>Practica con preguntas tipo test de las 6 temas, preguntas extra generadas siguiendo el temario, preguntas de desarrollo y repaso con diapositivas de resumen.</p>
     <div class="hero-stats">
       <div class="hero-stat"><b>${nT}</b><span>test del temario</span></div>
       <div class="hero-stat"><b>${nI}</b><span>test generadas por IA</span></div>
@@ -193,19 +193,19 @@ function renderHome(){
 
   <h2 class="h-sec" style="margin-top:26px">⚡ Empieza rápido</h2>
   <div class="grid g4">
-    <button class="quick" data-quick="T"><span class="q-ico">📘</span><b>Todas las preguntas del temario</b><span>${nT} preguntas clave de las UF1–UF6.</span></button>
-    <button class="quick" data-quick="A"><span class="q-ico">🌱</span><b>Temario + generadas por IA</b><span>${nT + nI} preguntas de todas las unidades.</span></button>
+    <button class="quick" data-quick="T"><span class="q-ico">📘</span><b>Todas las preguntas del temario</b><span>${nT} preguntas clave de los Temas 1–Tema 6.</span></button>
+    <button class="quick" data-quick="A"><span class="q-ico">🌱</span><b>Temario + generadas por IA</b><span>${nT + nI} preguntas de todos los temas.</span></button>
     <button class="quick" data-quick="I"><span class="q-ico">🤖</span><b>Otras preguntas generadas por la IA</b><span>${nI} preguntas nuevas siguiendo el temario.</span></button>
-    <button class="quick" data-quick="S"><span class="q-ico">⏱️</span><b>Simulacro de 30 al azar</b><span>Mezcla de temario e IA de todas las UF.</span></button>
+    <button class="quick" data-quick="S"><span class="q-ico">⏱️</span><b>Simulacro de 30 al azar</b><span>Mezcla de temario e IA de todos los temas.</span></button>
     <button class="quick" data-quick="F" ${fails ? "" : "disabled style='opacity:.55'"}><span class="q-ico">🔁</span><b>Repasar mis fallos</b><span>${fails ? fails + " preguntas falladas o en blanco la última vez." : "Aún no tienes fallos registrados."}</span></button>
   </div>
 
-  <h2 class="h-sec" style="margin-top:28px">🧩 Practicar por módulos <small>Elige unidad y tipo de preguntas</small></h2>
+  <h2 class="h-sec" style="margin-top:28px">🧩 Practicar por temas <small>Elige tema y tipo de preguntas</small></h2>
   <div class="grid g3">
     ${TEMARIO.map(t => {
       const a = QT.filter(q => q.uf === t.uf).length, b = QI.filter(q => q.uf === t.uf).length, m = mastery(t.uf);
       return `<div class="uf-tile">
-        <h4><span class="ico">${t.icono}</span><span>UF${t.uf}. ${esc(t.titulo)}</span></h4>
+        <h4><span class="ico">${t.icono}</span><span>Tema ${t.uf}. ${esc(t.titulo)}</span></h4>
         <div class="meta">Dominio actual: <b>${m}%</b> de sus ${a + b} preguntas acertadas la última vez</div>
         <div class="meter"><i style="width:${m}%"></i></div>
         <div class="row">
@@ -228,9 +228,9 @@ function renderHome(){
         <button data-v="A">🌱 Temario + IA</button>
       </div>
     </div>
-    <div class="cfg-block"><div class="lbl">Unidades formativas</div>
+    <div class="cfg-block"><div class="lbl">Temas</div>
       <div class="row" id="cfg-ufs">
-        ${UFS.map(u => `<button class="chip" data-v="${u}">UF${u} <small id="cnt-${u}"></small></button>`).join("")}
+        ${UFS.map(u => `<button class="chip" data-v="${u}">Tema ${u} <small id="cnt-${u}"></small></button>`).join("")}
         <button class="btn sm ghost" id="cfg-all">Todas</button><button class="btn sm ghost" id="cfg-none">Ninguna</button>
       </div>
     </div>
@@ -261,7 +261,7 @@ function renderHome(){
   });
   $$("[data-uf][data-src]").forEach(b => b.onclick = () => {
     const uf = +b.dataset.uf, src = b.dataset.src;
-    startTest({src, ufs:[uf], n:"all", shuffle:DB.cfg.shuffle, label:`UF${uf} · ${src==="T"?"Temario":src==="I"?"IA":"Temario + IA"}`});
+    startTest({src, ufs:[uf], n:"all", shuffle:DB.cfg.shuffle, label:`Tema ${uf} · ${src==="T"?"Temario":src==="I"?"IA":"Temario + IA"}`});
   });
   $$("[data-slides]").forEach(b => b.onclick = () => go("temario", {uf:+b.dataset.slides, k:1}));
 
@@ -274,7 +274,7 @@ function renderHome(){
     });
     $("#cfg-n").value = String(cfg.n); $("#cfg-shuffle").checked = cfg.shuffle;
     const av = pool(cfg.src, cfg.ufs).length, n = cfg.n === "all" ? av : Math.min(+cfg.n, av);
-    $("#cfg-summary").innerHTML = av ? `Se lanzarán <b>${n}</b> de ${av} preguntas disponibles.` : "Selecciona al menos una unidad.";
+    $("#cfg-summary").innerHTML = av ? `Se lanzarán <b>${n}</b> de ${av} preguntas disponibles.` : "Selecciona al menos un tema.";
     $("#cfg-start").disabled = !av; save();
   };
   $$("#cfg-src button").forEach(b => b.onclick = () => { cfg.src = b.dataset.v; upd(); });
@@ -286,7 +286,7 @@ function renderHome(){
   $("#cfg-shuffle").onchange = e => { cfg.shuffle = e.target.checked; upd(); };
   $("#cfg-start").onclick = () => {
     const srcL = {T:"Temario", I:"IA", A:"Temario + IA"}[cfg.src];
-    const ufL = cfg.ufs.length === 6 ? "Todas las UF" : cfg.ufs.map(u => "UF" + u).join(", ");
+    const ufL = cfg.ufs.length === 6 ? "Todos los temas" : cfg.ufs.map(u => "Tema " + u).join(", ");
     startTest({src:cfg.src, ufs:cfg.ufs.slice(), n:cfg.n, shuffle:cfg.shuffle, label:`${srcL} · ${ufL}`});
   };
   upd();
@@ -313,7 +313,7 @@ function renderTest(){
   const t = TEST, it = t.items[t.idx], q = QBYID[it.id], N = t.items.length;
   const answered = t.ans.filter(a => a !== null).length;
   const origin = q.src === "T"
-    ? `<span class="badge">📘 Temario UF${q.uf}</span>`
+    ? `<span class="badge">📘 Temario Tema ${q.uf}</span>`
     : `<span class="badge ia">🤖 Generada por IA</span>`;
   app.innerHTML = `
   <div class="test-head">
@@ -324,7 +324,7 @@ function renderTest(){
     <button class="btn primary sm" id="t-finish">✔ Finalizar test</button>
   </div>
   <section class="card qcard">
-    <div class="qmeta"><span class="badge uf">UF${q.uf}</span>${origin}${exBadge(EXQ[q.id])}<span class="spacer"></span><span class="muted small">Pregunta <b>${t.idx + 1}</b> de ${N} · ${answered} respondidas</span></div>
+    <div class="qmeta"><span class="badge uf">Tema ${q.uf}</span>${origin}${exBadge(EXQ[q.id])}<span class="spacer"></span><span class="muted small">Pregunta <b>${t.idx + 1}</b> de ${N} · ${answered} respondidas</span></div>
     <p class="qtext">${esc(q.q)}</p>
     ${q.img ? `<img class="qimg" src="${imgSrc(q.img)}" alt="Etiqueta">` : ""}
     <div class="opts">
@@ -427,9 +427,9 @@ function renderResults(id){
       </div>
     </section>
     <section class="card">
-      <h3 class="h-sec">Por unidad en este test</h3>
-      <table class="data"><thead><tr><th>Unidad</th><th class="num">✔</th><th class="num">✘</th><th class="num">○</th><th class="num">Nota</th></tr></thead>
-      <tbody>${byUf.map(r => `<tr><td>UF${r.u}. ${esc(ufInfo(r.u).titulo)}</td><td class="num">${r.c}</td><td class="num">${r.w}</td><td class="num">${r.b}</td><td class="num"><b>${fmt(Math.max(0, r.c - r.w*0.25)/r.n*10, 1)}</b></td></tr>`).join("")}</tbody></table>
+      <h3 class="h-sec">Por tema en este test</h3>
+      <table class="data"><thead><tr><th>Tema</th><th class="num">✔</th><th class="num">✘</th><th class="num">○</th><th class="num">Nota</th></tr></thead>
+      <tbody>${byUf.map(r => `<tr><td>Tema ${r.u}. ${esc(ufInfo(r.u).titulo)}</td><td class="num">${r.c}</td><td class="num">${r.w}</td><td class="num">${r.b}</td><td class="num"><b>${fmt(Math.max(0, r.c - r.w*0.25)/r.n*10, 1)}</b></td></tr>`).join("")}</tbody></table>
     </section>
   </div>
 
@@ -469,13 +469,13 @@ function reviewCard(x, num, showE){
     else if (oi === x.a){ cls = "wrong"; tag = `<span class="tag t-bad">Tu respuesta ✘</span>`; }
     return `<div class="ro ${cls}"><span class="L">${LET[k]})</span><span>${esc(q.o[oi])}</span>${tag}</div>`;
   }).join("");
-  const origin = q.src === "T" ? `<span class="badge">📘 Temario UF${q.uf}</span>` : `<span class="badge ia">🤖 IA</span>`;
+  const origin = q.src === "T" ? `<span class="badge">📘 Temario Tema ${q.uf}</span>` : `<span class="badge ia">🤖 IA</span>`;
   return `<div class="rev ${x.r}">
-    <div class="row"><b>${num}.</b> ${head}<span class="badge uf">UF${q.uf}</span>${origin}${exBadge(EXQ[q.id])}</div>
+    <div class="row"><b>${num}.</b> ${head}<span class="badge uf">Tema ${q.uf}</span>${origin}${exBadge(EXQ[q.id])}</div>
     <div class="rq">${esc(q.q)}</div>
     ${q.img ? `<img class="qimg" src="${imgSrc(q.img)}" alt="Etiqueta" style="max-height:80px">` : ""}
     ${opts}
-    ${showE ? `<div class="expl">💡 <b>Explicación:</b> ${esc(q.e)} ${q.s ? `· <button class="linkbtn" data-slide="${q.uf}:${q.s}">Ver diapositiva ${q.s} de la UF${q.uf}</button>` : ""}</div>` : ""}
+    ${showE ? `<div class="expl">💡 <b>Explicación:</b> ${esc(q.e)} ${q.s ? `· <button class="linkbtn" data-slide="${q.uf}:${q.s}">Ver diapositiva ${q.s} del Tema ${q.uf}</button>` : ""}</div>` : ""}
   </div>`;
 }
 
@@ -500,7 +500,7 @@ function recommendations(A){
   const recs = [];
   const H = A.H;
   if (!H.length){
-    recs.push({i:"🌱", t:"Empieza por el temario", p:"Haz primero «Todas las preguntas del temario»: cubren los conceptos clave de cada unidad y son las que más se parecen al examen.", btn:{l:"Empezar", f:() => startTest({src:"T", ufs:UFS, n:"all", shuffle:true, label:"Todo el temario"})}});
+    recs.push({i:"🌱", t:"Empieza por el temario", p:"Haz primero «Todas las preguntas del temario»: cubren los conceptos clave de cada tema y son las que más se parecen al examen.", btn:{l:"Empezar", f:() => startTest({src:"T", ufs:UFS, n:"all", shuffle:true, label:"Todo el temario"})}});
     return recs;
   }
   const rows = UFS.map(u => ({u, acc:accOf(A.uf[u]), n:A.uf[u].c + A.uf[u].w + A.uf[u].b, cov:pct(A.uf[u].seen.size, A.uf[u].total), b:A.uf[u].b, w:A.uf[u].w}));
@@ -510,15 +510,15 @@ function recommendations(A){
     if (worst.acc < 85){
       const failedIds = Object.keys(DB.qstats).filter(id => QBYID[id] && QBYID[id].uf === worst.u && DB.qstats[id].last !== "c");
       const topics = failedIds.slice(0, 3).map(id => { const t = QBYID[id].e.split(/[.:;(]/)[0].trim(); return "«" + (t.length > 80 ? t.slice(0, 78).replace(/\s+\S*$/, "") + "…" : t) + "»"; });
-      recs.push({i:"🎯", t:`Céntrate en la UF${worst.u}: ${ufInfo(worst.u).titulo}`, p:`Es tu unidad más floja (${Math.round(worst.acc)}% de acierto). ${topics.length ? "Repasa especialmente: " + topics.join(", ") + "." : ""}`,
-        btn:{l:`Practicar UF${worst.u}`, f:() => startTest({src:"A", ufs:[worst.u], n:"all", shuffle:true, label:`Refuerzo UF${worst.u}`})}, btn2:{l:"Ver diapositivas", f:() => go("temario", {uf:worst.u, k:1})}});
+      recs.push({i:"🎯", t:`Céntrate en el Tema ${worst.u}: ${ufInfo(worst.u).titulo}`, p:`Es tu tema más flojo (${Math.round(worst.acc)}% de acierto). ${topics.length ? "Repasa especialmente: " + topics.join(", ") + "." : ""}`,
+        btn:{l:`Practicar Tema ${worst.u}`, f:() => startTest({src:"A", ufs:[worst.u], n:"all", shuffle:true, label:`Refuerzo Tema ${worst.u}`})}, btn2:{l:"Ver diapositivas", f:() => go("temario", {uf:worst.u, k:1})}});
     }
     const best = practiced[practiced.length - 1];
-    if (best.acc >= 80) recs.push({i:"🏆", t:`Tu punto fuerte: UF${best.u}`, p:`Llevas un ${Math.round(best.acc)}% de acierto en «${ufInfo(best.u).titulo}». Mantén el repaso con preguntas de IA para afianzarla.`});
+    if (best.acc >= 80) recs.push({i:"🏆", t:`Tu punto fuerte: Tema ${best.u}`, p:`Llevas un ${Math.round(best.acc)}% de acierto en «${ufInfo(best.u).titulo}». Mantén el repaso con preguntas de IA para afianzarla.`});
   }
   const notSeen = rows.filter(r => r.cov < 50);
   if (notSeen.length){
-    recs.push({i:"🧭", t:"Unidades poco practicadas", p:`Has visto menos de la mitad de las preguntas de: ${notSeen.map(r => `UF${r.u} (${r.cov}%)`).join(", ")}. Haz un test de esas unidades para tener una visión completa.`,
+    recs.push({i:"🧭", t:"Temas poco practicados", p:`Has visto menos de la mitad de las preguntas de: ${notSeen.map(r => `Tema ${r.u} (${r.cov}%)`).join(", ")}. Haz un test de esos temas para tener una visión completa.`,
       btn:{l:"Practicarlas", f:() => startTest({src:"A", ufs:notSeen.map(r => r.u), n:"all", shuffle:true, label:"Unidades pendientes"})}});
   }
   const tot = {c:0,w:0,b:0}; rows.forEach(r => { tot.c += A.uf[r.u].c; tot.w += A.uf[r.u].w; tot.b += A.uf[r.u].b; });
@@ -531,7 +531,7 @@ function recommendations(A){
   if (H.length >= 4){
     const last = H.slice(-3).reduce((a, h) => a + h.nota, 0) / 3, prev = H.slice(-6, -3).reduce((a, h) => a + h.nota, 0) / Math.max(1, H.slice(-6, -3).length);
     if (last - prev >= 0.5) recs.push({i:"📈", t:"¡Vas mejorando!", p:`Tu nota media en los últimos 3 tests (${fmt(last,1)}) supera la de los anteriores (${fmt(prev,1)}).`});
-    else if (prev - last >= 0.5) recs.push({i:"📉", t:"Tu nota ha bajado", p:`Media últimos 3 tests: ${fmt(last,1)} frente a ${fmt(prev,1)}. Repasa las diapositivas de las unidades falladas antes de seguir.`});
+    else if (prev - last >= 0.5) recs.push({i:"📉", t:"Tu nota ha bajado", p:`Media últimos 3 tests: ${fmt(last,1)} frente a ${fmt(prev,1)}. Repasa las diapositivas de los temas que más fallas antes de seguir.`});
   }
   const fails = failedPool().length;
   if (fails) recs.push({i:"🔁", t:`Tienes ${fails} preguntas pendientes`, p:"Son las que fallaste o dejaste en blanco la última vez que salieron.", btn:{l:"Repasar fallos", f:() => startTest({custom:failedPool(), shuffle:true, label:"Repaso de fallos"})}});
@@ -556,7 +556,7 @@ function renderDashboard(){
     <span class="spacer"></span>
     <button class="btn primary" data-go="home">← Volver al menú inicial</button>
   </div>
-  ${!H.length ? `<section class="card empty"><div class="e-ico">🌱</div><h3>Aún no hay estadísticas</h3><p>Haz tu primer test y aquí verás tu evolución, tus notas por unidad y recomendaciones de estudio.</p><button class="btn primary" data-go="home">Configurar un test</button></section>` : `
+  ${!H.length ? `<section class="card empty"><div class="e-ico">🌱</div><h3>Aún no hay estadísticas</h3><p>Haz tu primer test y aquí verás tu evolución, tus notas por tema y recomendaciones de estudio.</p><button class="btn primary" data-go="home">Configurar un test</button></section>` : `
   <div class="tiles">
     <div class="tile"><div class="v">${H.length}</div><div class="l">tests realizados</div></div>
     <div class="tile"><div class="v">${fmt(avg, 2)}</div><div class="l">nota media (sobre 10)</div></div>
@@ -577,12 +577,12 @@ function renderDashboard(){
 
   <div class="grid g2" style="margin-top:18px">
     <section class="card">
-      <h3 class="h-sec">🎯 % de acierto por unidad</h3>
+      <h3 class="h-sec">🎯 % de acierto por tema</h3>
       <div class="chart" id="d-acc"></div>
-      <p class="muted small" style="margin:6px 0 0">Nota media por unidad (con penalización): ${UFS.map(u => { const v = notaOf(A.uf[u]); return `UF${u} <b>${v === null ? "–" : fmt(v, 1)}</b>`; }).join(" · ")}</p>
+      <p class="muted small" style="margin:6px 0 0">Nota media por tema (con penalización): ${UFS.map(u => { const v = notaOf(A.uf[u]); return `Tema ${u} <b>${v === null ? "–" : fmt(v, 1)}</b>`; }).join(" · ")}</p>
     </section>
     <section class="card">
-      <h3 class="h-sec">🧮 Aciertos, fallos y en blanco por unidad</h3>
+      <h3 class="h-sec">🧮 Aciertos, fallos y en blanco por tema</h3>
       <div class="legend"><span><i style="background:${Charts.COLORS.ok}"></i>Aciertos</span><span><i style="background:${Charts.COLORS.bad}"></i>Fallos</span><span><i style="background:${Charts.COLORS.blank}"></i>En blanco</span></div>
       <div class="chart" id="d-stack"></div>
     </section>
@@ -605,8 +605,8 @@ function renderDashboard(){
     <h3 class="h-sec">🗂️ Historial de tests</h3>
     <div style="overflow-x:auto"><table class="data"><thead><tr><th>Fecha</th><th>Test</th><th class="num">Preg.</th><th class="num">✔</th><th class="num">✘</th><th class="num">○</th><th class="num">Puntos</th><th class="num">Nota</th><th></th></tr></thead>
     <tbody>${H.slice().reverse().slice(0, 40).map(h => `<tr><td>${dateStr(h.date)}</td><td>${esc(h.label)}</td><td class="num">${h.n}</td><td class="num">${h.c}</td><td class="num">${h.w}</td><td class="num">${h.b}</td><td class="num">${fmt(h.score)}</td><td class="num"><b>${fmt(h.nota, 2)}</b></td><td><button class="btn sm" data-view="${h.id}">Revisar</button></td></tr>`).join("")}</tbody></table></div>
-    <details class="tv"><summary>Ver datos por unidad en tabla</summary>
-      <table class="data" style="margin-top:8px"><thead><tr><th>Unidad</th><th class="num">Respuestas</th><th class="num">Aciertos</th><th class="num">Fallos</th><th class="num">En blanco</th><th class="num">% acierto</th><th class="num">Cobertura</th></tr></thead>
+    <details class="tv"><summary>Ver datos por tema en tabla</summary>
+      <table class="data" style="margin-top:8px"><thead><tr><th>Tema</th><th class="num">Respuestas</th><th class="num">Aciertos</th><th class="num">Fallos</th><th class="num">En blanco</th><th class="num">% acierto</th><th class="num">Cobertura</th></tr></thead>
       <tbody>${UFS.map(u => { const o = A.uf[u], t = o.c + o.w + o.b; return `<tr><td>${esc(ufLabel(u))}</td><td class="num">${t}</td><td class="num">${o.c}</td><td class="num">${o.w}</td><td class="num">${o.b}</td><td class="num">${t ? pct(o.c, t) + "%" : "–"}</td><td class="num">${pct(o.seen.size, o.total)}%</td></tr>`; }).join("")}</tbody></table>
     </details>
   </section>`}
@@ -633,16 +633,16 @@ function renderDashboard(){
     Charts.line($("#d-line"), last.map((h, i) => ({label:"#" + (H.length - last.length + i + 1), value:h.nota,
       tip:`<b>Test #${H.length - last.length + i + 1}</b> · ${dateStr(h.date)}<br>${esc(h.label)}<br>Nota: <b>${fmt(h.nota, 2)}</b> · ✔${h.c} ✘${h.w} ○${h.b}`})));
     // barras acierto
-    Charts.barsH($("#d-acc"), UFS.map(u => { const o = A.uf[u], t = o.c + o.w + o.b; return {label:`UF${u} · ${ufInfo(u).titulo.slice(0, 22)}${ufInfo(u).titulo.length > 22 ? "…" : ""}`, value:t ? o.c / t * 100 : null, tip:`<b>${esc(ufLabel(u))}</b><br>${o.c} aciertos de ${t} respuestas`}; }));
-    Charts.stack($("#d-stack"), UFS.map(u => ({label:`UF${u} · ${ufInfo(u).titulo.slice(0, 22)}${ufInfo(u).titulo.length > 22 ? "…" : ""}`, c:A.uf[u].c, w:A.uf[u].w, b:A.uf[u].b})));
+    Charts.barsH($("#d-acc"), UFS.map(u => { const o = A.uf[u], t = o.c + o.w + o.b; return {short:`Tema ${u}`, label:`Tema ${u} · ${ufInfo(u).titulo.slice(0, 22)}${ufInfo(u).titulo.length > 22 ? "…" : ""}`, value:t ? o.c / t * 100 : null, tip:`<b>${esc(ufLabel(u))}</b><br>${o.c} aciertos de ${t} respuestas`}; }));
+    Charts.stack($("#d-stack"), UFS.map(u => ({short:`Tema ${u}`, label:`Tema ${u} · ${ufInfo(u).titulo.slice(0, 22)}${ufInfo(u).titulo.length > 22 ? "…" : ""}`, c:A.uf[u].c, w:A.uf[u].w, b:A.uf[u].b})));
     const sT = A.src.T, sI = A.src.I;
     Charts.barsH($("#d-src"), [
       {label:"Preguntas del temario", value:accOf(sT), tip:`<b>Temario</b><br>✔${sT.c} ✘${sT.w} ○${sT.b}`},
       {label:"Generadas por IA", value:accOf(sI), tip:`<b>IA</b><br>✔${sI.c} ✘${sI.w} ○${sI.b}`}], {aria:"Acierto temario frente a IA"});
-    Charts.barsH($("#d-cov"), UFS.map(u => ({label:`UF${u} vistas`, value:pct(A.uf[u].seen.size, A.uf[u].total), color:"#8bb84a", tip:`<b>UF${u}</b><br>${A.uf[u].seen.size} de ${A.uf[u].total} preguntas vistas al menos una vez`})), {aria:"Cobertura por unidad"});
+    Charts.barsH($("#d-cov"), UFS.map(u => ({label:`Tema ${u} vistas`, value:pct(A.uf[u].seen.size, A.uf[u].total), color:"#8bb84a", tip:`<b>Tema ${u}</b><br>${A.uf[u].seen.size} de ${A.uf[u].total} preguntas vistas al menos una vez`})), {aria:"Cobertura por unidad"});
     // más falladas
     const worst = Object.entries(DB.qstats).filter(([id, s]) => QBYID[id] && s.w > 0).sort((a, b) => (b[1].w - b[1].c) - (a[1].w - a[1].c) || b[1].w - a[1].w).slice(0, 8);
-    $("#d-fails").innerHTML = worst.length ? worst.map(([id, s]) => { const q = QBYID[id]; return `<div class="failq"><span class="badge uf">UF${q.uf}</span> <span class="badge ${q.src === "I" ? "ia" : ""}">${q.src === "T" ? "Temario" : "IA"}</span> <b style="font-size:12px">✘${s.w} ✔${s.c}</b><div style="margin:4px 0">${esc(q.q)}</div><div class="ok">✔ ${esc(q.o[q.a])}</div></div>`; }).join("") : `<p class="muted">¡Todavía no has fallado ninguna pregunta! 🎉</p>`;
+    $("#d-fails").innerHTML = worst.length ? worst.map(([id, s]) => { const q = QBYID[id]; return `<div class="failq"><span class="badge uf">Tema ${q.uf}</span> <span class="badge ${q.src === "I" ? "ia" : ""}">${q.src === "T" ? "Temario" : "IA"}</span> <b style="font-size:12px">✘${s.w} ✔${s.c}</b><div style="margin:4px 0">${esc(q.q)}</div><div class="ok">✔ ${esc(q.o[q.a])}</div></div>`; }).join("") : `<p class="muted">¡Todavía no has fallado ninguna pregunta! 🎉</p>`;
     $$("[data-view]").forEach(b => b.onclick = () => go("results", +b.dataset.view));
   }
   $("#d-export").onclick = () => {
@@ -675,12 +675,12 @@ function renderDesarrollo(){
     <div class="row" style="margin-bottom:10px">
       <div class="seg" id="dv-g">
         <button data-v="examen">🎓 Temas de examen</button>
-        <button data-v="cuestionario">📝 Repaso por unidad</button>
+        <button data-v="cuestionario">📝 Repaso por tema</button>
         <button data-v="all">Todas</button>
       </div>
     </div>
     <div class="row">
-      <select id="dv-uf"><option value="0">Todas las unidades</option>${UFS.map(u => `<option value="${u}">${esc(ufLabel(u))}</option>`).join("")}</select>
+      <select id="dv-uf"><option value="0">Todos los temas</option>${UFS.map(u => `<option value="${u}">${esc(ufLabel(u))}</option>`).join("")}</select>
       <select id="dv-self"><option value="all">Cualquier autoevaluación</option><option value="none">Sin autoevaluar</option><option value="2">✔ La sé</option><option value="1">~ Regular</option><option value="0">✘ No la sé</option></select>
       <input type="text" id="dv-q" placeholder="Buscar…" style="flex:1;min-width:160px">
       <span class="muted small">✔ ${cnt(2)} · ~ ${cnt(1)} · ✘ ${cnt(0)} de ${DEV.length}</span>
@@ -711,9 +711,9 @@ function devCard(d){
     body = `<div class="huecos">${esc(d.texto).replace(/\{\{(.+?)\}\}/g, () => { const v = (st.v || [])[k] || ""; return `<input type="text" class="gap" data-k="${k++}" value="${esc(v)}" autocomplete="off">`; })}</div>`;
   }
   if (d.tipo === "lista") body = `<div class="listin">${d.items.map((it, k) => `<div class="li"><span>${k + 1}</span><input type="text" data-k="${k}" value="${esc((st.v || [])[k] || "")}" placeholder="Fase ${k + 1}" autocomplete="off"></div>`).join("")}</div>`;
-  const tag = d.grupo === "examen" ? `<span class="badge">🎓 Desarrollo de examen · UF${d.uf}</span>` : `<span class="badge">📝 Repaso UF${d.uf}</span>`;
+  const tag = d.grupo === "examen" ? `<span class="badge">🎓 Desarrollo de examen · Tema ${d.uf}</span>` : `<span class="badge">📝 Repaso Tema ${d.uf}</span>`;
   return `<section class="card dev" id="dev-${d.id}">
-    <div class="row"><span class="badge uf">UF${d.uf}</span>${tag}<span class="badge" style="background:#f3f6f2;color:var(--ink2)">${{abierta:"Respuesta abierta", huecos:"Rellenar huecos", lista:"Fases en orden"}[d.tipo]}</span>${exBadge(EXD[d.id])}</div>
+    <div class="row"><span class="badge uf">Tema ${d.uf}</span>${tag}<span class="badge" style="background:#f3f6f2;color:var(--ink2)">${{abierta:"Respuesta abierta", huecos:"Rellenar huecos", lista:"Fases en orden"}[d.tipo]}</span>${exBadge(EXD[d.id])}</div>
     ${EXD[d.id] ? `<div class="exrel">⭐ Contenido de examen: ${esc(EXD[d.id].join(" · "))}</div>` : ""}
     <div class="dq">${esc(d.q)}</div>
     ${body}
@@ -782,7 +782,7 @@ function tipoBadge(t){ return `<span class="badge tipo t-${(t || "teoria").repla
 function exSlideModal(uf, k, list){
   const i = list.indexOf(k);
   const ex = EXS[uf + ":" + k];
-  modal(`<div class="row" style="margin-bottom:8px"><b>UF${uf} · Diapositiva ${k}</b><span class="spacer"></span><button class="btn sm ghost" id="m-x">✕</button></div>
+  modal(`<div class="row" style="margin-bottom:8px"><b>Tema ${uf} · Diapositiva ${k}</b><span class="spacer"></span><button class="btn sm ghost" id="m-x">✕</button></div>
     ${ex ? `<div class="exrel" style="margin:0 0 8px">⭐ Contenido de examen: ${esc(ex.join(" · "))}</div>` : ""}
     <img class="lightimg" src="${slideSrc(uf, k)}" alt="Diapositiva ${k}">
     <div class="row" style="margin-top:10px">
@@ -819,7 +819,7 @@ function renderExamen(arg){
       </div>
     </div>
     <div class="row" style="margin-top:10px" id="ex-uf">
-      <button class="chip" data-u="0">Todas</button>${UFS.map(u => `<button class="chip" data-u="${u}">UF${u}</button>`).join("")}
+      <button class="chip" data-u="0">Todas</button>${UFS.map(u => `<button class="chip" data-u="${u}">Tema ${u}</button>`).join("")}
     </div>
   </section>
   <div id="ex-body" style="margin-top:16px"></div>`;
@@ -831,7 +831,7 @@ function exTeoria(){
   const R = exRev(), body = $("#ex-body");
   const ufs = EXV.uf ? [EXV.uf] : UFS;
   body.innerHTML = ufs.map(u => { const t = ufInfo(u); return `
-    <h2 class="h-sec" style="margin-top:8px">${t.icono} UF${u}. ${esc(t.titulo)}</h2>
+    <h2 class="h-sec" style="margin-top:8px">${t.icono} Tema ${u}. ${esc(t.titulo)}</h2>
     <div class="grid g2 exgrid">${EXC.filter(c => c.uf === u).map(c => `
       <section class="card excard ${R[c.id] ? "done" : ""}" id="ex-${c.id}">
         <div class="row"><h3>${esc(c.titulo)}</h3><span class="spacer"></span>${tipoBadge(c.tipo)}</div>
@@ -855,7 +855,7 @@ function bindExCommon(root){
 function exTests(){
   const cs = exList(), body = $("#ex-body");
   const all = exQs(cs), qt = exQs(cs, "T"), qi = exQs(cs, "I");
-  const scope = EXV.uf ? `de la UF${EXV.uf}` : "de todas las UF";
+  const scope = EXV.uf ? `del Tema ${EXV.uf}` : "de todos los temas";
   body.innerHTML = `
     <div class="grid g4">
       <button class="quick" data-exq="sim"><span class="q-ico">🎓</span><b>Simulacro tipo examen</b><span>${Math.min(EXI.test, all.length)} preguntas al azar ${scope}, solo de contenidos de examen.</span></button>
@@ -865,10 +865,10 @@ function exTests(){
     </div>
     <section class="card" style="margin-top:18px">
       <h3 class="h-sec">Test por contenido</h3>
-      <div class="exlist">${cs.map(c => `<div class="exli"><span class="badge uf">UF${c.uf}</span><b>${esc(c.titulo)}</b>${tipoBadge(c.tipo)}<span class="spacer"></span>
+      <div class="exlist">${cs.map(c => `<div class="exli"><span class="badge uf">Tema ${c.uf}</span><b>${esc(c.titulo)}</b>${tipoBadge(c.tipo)}<span class="spacer"></span>
         <span class="muted small">${c.test.length} preg.</span><button class="btn sm primary" data-ext="${c.id}">Empezar</button></div>`).join("")}</div>
     </section>`;
-  const lab = EXV.uf ? ` · UF${EXV.uf}` : "";
+  const lab = EXV.uf ? ` · Tema ${EXV.uf}` : "";
   $$("[data-exq]", body).forEach(b => b.onclick = () => {
     const v = b.dataset.exq;
     if (v === "sim") startTest({custom:shuffle(all).slice(0, EXI.test), shuffle:true, label:`🎓 Simulacro de examen${lab}`});
@@ -903,11 +903,11 @@ function renderTemario(arg){
     <button class="btn" data-go="home">← Menú inicial</button>
   </div>
   <p class="muted small" style="margin:-6px 0 12px">Diapositivas de resumen elaboradas para esta app a partir del temario, centradas en lo que entra en el examen. Para el contenido completo, consulta el material oficial de la asignatura.</p>
-  <div class="uftabs">${TEMARIO.map(x => `<button data-tuf="${x.uf}" class="${x.uf === TV.uf ? "on" : ""}"><span>${x.icono}</span><span>UF${x.uf}<br><small style="font-weight:500">${esc(x.titulo)}</small></span></button>`).join("")}</div>
+  <div class="uftabs">${TEMARIO.map(x => `<button data-tuf="${x.uf}" class="${x.uf === TV.uf ? "on" : ""}"><span>${x.icono}</span><span>Tema ${x.uf}<br><small style="font-weight:500">${esc(x.titulo)}</small></span></button>`).join("")}</div>
   <section class="card">
-    <div class="row"><h3 class="h-sec" style="margin:0">${t.icono} UF${t.uf}. ${esc(t.titulo)}</h3><span class="spacer"></span>
+    <div class="row"><h3 class="h-sec" style="margin:0">${t.icono} Tema ${t.uf}. ${esc(t.titulo)}</h3><span class="spacer"></span>
       <button class="btn sm" id="tv-keys">${TV.keys ? "Ocultar" : "Mostrar"} conceptos clave</button>
-      <button class="btn sm primary" id="tv-test">📝 Test de esta UF</button></div>
+      <button class="btn sm primary" id="tv-test">📝 Test de este tema</button></div>
     ${TV.keys ? `<ul class="keys" style="margin-top:12px">${t.claves.map(c => `<li>${c}</li>`).join("")}</ul>` : ""}
     <div class="apart"><span class="small muted" style="align-self:center">Ir a:</span>${t.apartados.map(a => `<button data-k="${a[1]}">${esc(a[0])}</button>`).join("")}</div>
     <div class="apart exap"><span class="small" style="align-self:center;font-weight:700;color:#8a5a00">⭐ De examen:</span>${EXC.filter(c => c.uf === t.uf).map(c => `<button data-k="${c.slides[0]}" title="${esc(EXTIPO[c.tipo])}">${esc(c.titulo)}</button>`).join("")}</div>
@@ -928,7 +928,7 @@ function renderTemario(arg){
   $("#tv-prev").onclick = () => showSlide(TV.k - 1);
   $("#tv-next").onclick = () => showSlide(TV.k + 1);
   $("#tv-keys").onclick = () => { TV.keys = !TV.keys; renderTemario(); };
-  $("#tv-test").onclick = () => startTest({src:"A", ufs:[TV.uf], n:"all", shuffle:true, label:`UF${TV.uf} · Temario + IA`});
+  $("#tv-test").onclick = () => startTest({src:"A", ufs:[TV.uf], n:"all", shuffle:true, label:`Tema ${TV.uf} · Temario + IA`});
   $("#tv-full").onclick = toggleFull;
   // Deslizar el dedo para pasar diapositivas (móvil y tablet)
   const stage = $("#viewer .stage"); let sx = null, sy = 0;

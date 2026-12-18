@@ -1,6 +1,6 @@
 /* Contenidos de examen propuestos por la profesora.
    Cada contenido: id, titulo (tema), tipo ("test", "probablemente test", "desarrollo" o ""),
-   slides (diapositivas de la UF), teoria (resumen para repasar), test (ids de preguntas tipo test), dev (ids de desarrollo). */
+   slides (diapositivas del tema), teoria (resumen para repasar), test (ids de preguntas tipo test), dev (ids de desarrollo). */
 window.EXAMEN_INFO = {
   test: 30, testPts: 9, penal: 0.08, dev: 2, devPts: 0.5
 };

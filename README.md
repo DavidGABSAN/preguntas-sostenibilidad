@@ -4,7 +4,7 @@
 
 # Preguntas test y de desarrollo de Sostenibilidad
 
-App de estudio para **Sostenibilidad aplicada al sistema productivo** (UF1–UF6): tests con corrección, preguntas de desarrollo, contenidos de examen, temario con diapositivas y estadísticas.
+App de estudio para **Sostenibilidad aplicada al sistema productivo** (Temas 1–6): tests con corrección, preguntas de desarrollo, contenidos de examen, temario con diapositivas y estadísticas.
 
 ### 👉 [**Abrir la app**](https://davidgabsan.github.io/preguntas-sostenibilidad/) 👈
 
@@ -40,11 +40,11 @@ Si prefieres un archivo para abrirlo con doble clic en el ordenador, sin interne
 ## 📚 Qué incluye
 
 - **⭐ Contenidos de examen propuestos por la profesora**: repaso teórico de cada contenido, tests exclusivos (incluido un simulacro de 30 preguntas) y preguntas de desarrollo relacionadas. En toda la app aparecen marcados con «⭐ Pregunta de examen».
-- **60 preguntas tipo test del temario** (UF1–UF6) sobre los conceptos clave de cada unidad.
+- **60 preguntas tipo test del temario** (Temas 1–6) sobre los conceptos clave de cada unidad.
 - **123 preguntas tipo test generadas por IA** siguiendo el temario, en un apartado aparte.
 - **57 preguntas de desarrollo** con corrección orientativa por conceptos clave, rellenar huecos y fases en orden, y autoevaluación.
-- **Temario**: 60 diapositivas de resumen propias, de 8 a 12 por unidad, centradas en los contenidos de examen y con un recuadro «Para el examen» en cada una.
-- **Dashboard**: evolución de la nota, resultados por unidad, preguntas más falladas y recomendaciones de estudio.
+- **Temario**: 60 diapositivas de resumen propias, de 8 a 12 por tema, centradas en los contenidos de examen y con un recuadro «Para el examen» en cada una.
+- **Dashboard**: evolución de la nota, resultados por tema, preguntas más falladas y recomendaciones de estudio.
 
 ## 🎓 Estructura del examen
 
@@ -94,7 +94,7 @@ Archivos de datos:
 - `src/data/preguntas_ia.js`: preguntas generadas por IA.
 - `src/data/desarrollo.js`: preguntas de desarrollo.
 - `src/data/examen.js`: contenidos de examen, con su teoría, diapositivas y preguntas relacionadas.
-- `src/data/temario.js`: unidades, apartados y conceptos clave.
+- `src/data/temario.js`: temas, apartados y conceptos clave.
 
 ---
 
