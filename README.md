@@ -16,6 +16,17 @@ App de estudio para **Sostenibilidad aplicada al sistema productivo**, módulo d
 
 ---
 
+## 🎬 Vídeos
+
+| Vídeo | Qué explica | Duración |
+|---|---|---|
+| [**▶️ Tutorial de la app**](https://github.com/DavidGABSAN/preguntas-sostenibilidad/releases/download/v2.0/Tutorial_app_Sostenibilidad.mp4) | Para qué sirve y cómo usarla: tests, resultados, contenidos de examen, desarrollo, diapositivas y dashboard. | 1:25 |
+| [**▶️ Cómo instalarla**](https://github.com/DavidGABSAN/preguntas-sostenibilidad/releases/download/v2.0/Instalar_app_Sostenibilidad.mp4) | Pasos para instalarla en iPhone y en Android. | 0:31 |
+
+Están en formato vertical, pensados para verlos en el móvil. La música de fondo es original, creada para estos vídeos.
+
+---
+
 ## 📲 Instalarla en el móvil
 
 Es gratis, no necesita App Store ni Google Play, y **funciona sin internet** después de abrirla una vez.
