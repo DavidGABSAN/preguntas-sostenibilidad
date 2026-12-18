@@ -193,7 +193,7 @@ function renderHome(){
 
   <h2 class="h-sec" style="margin-top:26px">⚡ Empieza rápido</h2>
   <div class="grid g4">
-    <button class="quick" data-quick="T"><span class="q-ico">📘</span><b>Todas las preguntas del temario</b><span>${nT} preguntas clave de los Temas 1–Tema 6.</span></button>
+    <button class="quick" data-quick="T"><span class="q-ico">📘</span><b>Todas las preguntas del temario</b><span>${nT} preguntas clave de los Temas 1–6.</span></button>
     <button class="quick" data-quick="A"><span class="q-ico">🌱</span><b>Temario + generadas por IA</b><span>${nT + nI} preguntas de todos los temas.</span></button>
     <button class="quick" data-quick="I"><span class="q-ico">🤖</span><b>Otras preguntas generadas por la IA</b><span>${nI} preguntas nuevas siguiendo el temario.</span></button>
     <button class="quick" data-quick="S"><span class="q-ico">⏱️</span><b>Simulacro de 30 al azar</b><span>Mezcla de temario e IA de todos los temas.</span></button>
