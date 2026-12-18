@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#163d26">
+<meta name="description" content="Tests y preguntas de desarrollo de Sostenibilidad aplicada al sistema productivo (UF1–UF6), con corrección, estadísticas y temario.">
+<title>Preguntas test y de desarrollo de Sostenibilidad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌿%3C/text%3E%3C/svg%3E">
+<!--BUILD:PWA--><!--/BUILD:PWA-->
+<!--BUILD:CSS--><link rel="stylesheet" href="css/styles.css"><!--/BUILD:CSS-->
+</head>
+<body>
+<div class="bg-leaves" aria-hidden="true"></div>
+
+<header class="topbar">
+  <button class="brand" data-go="home" title="Menú inicial">
+    <span class="brand-logo"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="bl-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f9a44"/><stop offset="1" stop-color="#1f5a33"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#bl-g)"/><path d="M14 50 C 9 30 27 13 52 12 C 52 36 36 52 14 50 Z" fill="#9cd660"/><path d="M14 50 C 9 30 27 13 52 12 C 40 24 26 38 14 50 Z" fill="#b9e878"/><path d="M11 54 L 16 48 M16 48 C 26 37 38 25 50 14 M24 39 l-5-8 M24 39 l9 1 M32 31 l-3-9 M32 31 l9 0 M40 23 l-1-6 M40 23 l6 0" stroke="#2e6e28" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></span>
+    <span class="brand-text"><b>Sostenibilidad</b><small>Aplicada al Sistema Productivo</small></span>
+  </button>
+  <nav class="topnav">
+    <button data-go="home">🏠 <span>Inicio</span></button>
+    <button data-go="dashboard">📊 <span>Dashboard</span></button>
+    <button data-go="examen" class="nav-ex">⭐ <span>Examen</span></button>
+    <button data-go="desarrollo">✍️ <span>Desarrollo</span></button>
+    <button data-go="temario">📚 <span>Temario</span></button>
+  </nav>
+</header>
+<div class="examstrip">
+  <span class="es-t">🎓 Estructura y puntuación del examen:</span>
+  <span class="es-i"><b>30</b> preguntas tipo test (<b>9 pts</b>)</span>
+  <span class="es-i">Cada fallo resta <b>0,08</b></span>
+  <span class="es-i"><b>2</b> preguntas de desarrollo (<b>0,5</b> cada una)</span>
+</div>
+
+<main id="app"></main>
+
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true"><div class="modal-box" id="modal-box"></div></div>
+<div id="tooltip" class="tooltip hidden"></div>
+
+<footer class="foot">Hecho para practicar · Las estadísticas se guardan solo en este navegador · Correctas +1 · Incorrectas −0,25 · En blanco 0 (proporcional al examen: +0,30 / −0,08)</footer>
+
+<!--BUILD:JS-->
+<script src="data/temario.js"></script>
+<script src="data/preguntas_temario.js"></script>
+<script src="data/preguntas_ia.js"></script>
+<script src="data/desarrollo.js"></script>
+<script src="data/examen.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/app.js"></script>
+<!--/BUILD:JS-->
+</body>
+</html>

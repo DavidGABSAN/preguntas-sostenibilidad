@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "description": "Genera las imágenes de las diapositivas propias",
+  "scripts": { "render": "node render.js" },
+  "dependencies": { "puppeteer-core": "^23.11.1" }
+}

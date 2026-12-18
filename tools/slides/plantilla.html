@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Plantilla de diapositiva</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:720px;overflow:hidden}
+body{font-family:-apple-system,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:#1d3a27;--fs:1}
+.slide{position:relative;width:1280px;height:720px;background:linear-gradient(160deg,#fbfdf9 0%,#f1f8ec 100%);overflow:hidden}
+.deco{position:absolute;border-radius:0 70% 0 70%;background:#8bc34a;opacity:.08}
+.head{position:absolute;left:64px;right:64px;top:34px;display:flex;align-items:center;gap:12px}
+.uf{background:#163d26;color:#fff;font-weight:800;font-size:15px;padding:5px 14px;border-radius:999px;letter-spacing:.4px}
+.uft{font-size:15px;color:#4c7058;font-weight:600}
+.exam{margin-left:auto;background:#fff1c7;border:1.5px solid #f2c94c;color:#7a4f00;font-weight:700;font-size:14px;padding:4px 12px;border-radius:999px}
+h1{position:absolute;left:64px;right:64px;top:74px;font-size:calc(40px * min(var(--fs), 1.1));line-height:1.12;color:#163d26;letter-spacing:-.5px}
+h1:after{content:"";display:block;width:70px;height:5px;border-radius:3px;background:#8bc34a;margin-top:12px}
+.body{position:absolute;left:64px;right:64px;top:160px;bottom:58px;display:flex;flex-direction:column;gap:calc(16px * var(--fs))}
+.intro{font-size:calc(21px * var(--fs));line-height:1.4;color:#2b4a35}
+.def{background:#fff;border-left:8px solid #8bc34a;border-radius:14px;padding:calc(22px * var(--fs)) 28px;font-size:calc(28px * var(--fs));line-height:1.35;box-shadow:0 6px 20px rgba(22,61,38,.08)}
+ul.pts{list-style:none;display:flex;flex-direction:column;gap:calc(10px * var(--fs))}
+ul.pts li{position:relative;padding-left:30px;font-size:calc(21px * var(--fs));line-height:1.38}
+ul.pts li:before{content:"";position:absolute;left:4px;top:.5em;width:11px;height:11px;border-radius:50%;background:#4caf50}
+.cards{display:grid;gap:calc(14px * var(--fs))}
+.card{background:#fff;border-radius:16px;padding:calc(16px * var(--fs)) 20px;box-shadow:0 6px 18px rgba(22,61,38,.08);border-top:5px solid #66bb6a}
+.card h3{font-size:calc(21px * var(--fs));margin-bottom:6px;color:#163d26}
+.card p{font-size:calc(17.5px * var(--fs));line-height:1.4;color:#2b4a35}
+.steps{display:grid;gap:calc(12px * var(--fs))}
+.step{background:#fff;border-radius:16px;padding:calc(16px * var(--fs)) 18px;box-shadow:0 6px 18px rgba(22,61,38,.08);position:relative}
+.step .n{display:inline-grid;place-items:center;width:calc(36px * var(--fs));height:calc(36px * var(--fs));border-radius:50%;background:#2e7d32;color:#fff;font-weight:800;font-size:calc(18px * var(--fs));margin-bottom:8px}
+.step h3{font-size:calc(19px * var(--fs));color:#163d26;margin-bottom:4px}
+.step p{font-size:calc(16.5px * var(--fs));line-height:1.38;color:#2b4a35}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.chip{background:#fff;border:2px solid #66bb6a;border-radius:999px;padding:10px 20px;font-weight:700;font-size:calc(20px * var(--fs));color:#163d26}
+.arrow{color:#66bb6a;font-size:26px;font-weight:800}
+table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(22,61,38,.08)}
+th{background:#2e7d32;color:#fff;text-align:left;font-size:calc(16px * var(--fs));padding:calc(10px * var(--fs)) 16px;text-transform:uppercase;letter-spacing:.4px}
+td{font-size:calc(17.5px * var(--fs));line-height:1.35;padding:calc(10px * var(--fs)) 16px;border-top:1px solid #e3eee0;vertical-align:top}
+tr:nth-child(even) td{background:#f7fbf5}
+table.compacta td{font-size:calc(19px * var(--fs));font-weight:600;padding:calc(12px * var(--fs)) 16px}
+.nota{margin-top:auto;background:#fff6dc;border:1.5px solid #f2d27a;border-left:8px solid #f2b632;border-radius:12px;padding:calc(11px * var(--fs)) 18px;font-size:calc(17.5px * var(--fs));line-height:1.35;color:#4a3300}
+.nota b:first-child{color:#7a4f00}
+.nota b:first-child:before{content:"";display:inline-block;width:.62em;height:.62em;border-radius:50%;border:3px solid #f2b632;margin-right:8px;vertical-align:-1px}
+.card h3:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:#66bb6a;margin-right:9px;vertical-align:2px}
+.foot{position:absolute;left:64px;right:64px;bottom:20px;display:flex;justify-content:space-between;font-size:13px;color:#7a9683}
+/* Portada */
+.cover{background:linear-gradient(150deg,#2e7d32 0%,#163d26 100%);color:#fff}
+.cover .big{position:absolute;left:80px;top:96px;font-size:120px;font-weight:900;color:#9ccc65;letter-spacing:-3px;line-height:1}
+.cover .ct{position:absolute;left:80px;right:420px;top:236px;font-size:52px;font-weight:800;line-height:1.1;letter-spacing:-.8px}
+.cover .sub{position:absolute;left:80px;top:390px;font-size:18px;color:#c5e1a5;font-weight:600;letter-spacing:.5px;text-transform:uppercase}
+.cover ul{position:absolute;left:80px;right:420px;top:428px;list-style:none;columns:2;column-gap:36px}
+.cover li{font-size:19px;line-height:1.35;margin-bottom:10px;padding-left:22px;position:relative;break-inside:avoid;color:#eef7e8}
+.cover li:before{content:"✓";position:absolute;left:0;color:#9ccc65;font-weight:900}
+.cover .leaf{position:absolute;right:70px;top:150px;width:330px;height:330px;opacity:.95}
+.cover .foot{color:#a5c9a0}
+</style></head>
+<body>
+<div class="slide" id="s"></div>
+<script src="../../src/data/temario.js"></script>
+<script src="../../src/data/examen.js"></script>
+<script src="../../src/slides/diapositivas.js"></script>
+<script>
+const q = new URLSearchParams(location.search), UF = +q.get("uf"), N = +q.get("n");
+const D = window.DIAPOS[UF], T = window.TEMARIO.find(t => t.uf === UF);
+// Las imágenes se publican: sin emojis (son diseños de terceros); se usan marcadores propios
+const noEmoji = v => typeof v === "string" ? v.replace(/(\p{Extended_Pictographic}|\p{Regional_Indicator})\uFE0F?\s*/gu, "").replace(/\u200D/g, "")
+  : Array.isArray(v) ? v.map(noEmoji) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, noEmoji(x)])) : v;
+const d = noEmoji(D[N - 1]);
+const EXT = {}; window.EXAMEN.forEach(u => u.contenidos.forEach(c => EXT[c.id] = c.titulo));
+const s = document.getElementById("s");
+const leaf = `<svg class="leaf" viewBox="0 0 64 64"><path d="M14 50 C 9 30 27 13 52 12 C 52 36 36 52 14 50 Z" fill="#9cd660"/><path d="M14 50 C 9 30 27 13 52 12 C 40 24 26 38 14 50 Z" fill="#b9e878"/><path d="M11 54 L 16 48 M16 48 C 26 37 38 25 50 14 M24 39 l-5-8 M24 39 l9 1 M32 31 l-3-9 M32 31 l9 0 M40 23 l-1-6 M40 23 l6 0" stroke="#2e6e28" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
+const foot = `<div class="foot"><span>Resumen de estudio · Sostenibilidad aplicada al sistema productivo</span><span>UF${UF} · ${N} / ${D.length}</span></div>`;
+const pts = a => a && a.length ? `<ul class="pts">${a.map(x => `<li>${x}</li>`).join("")}</ul>` : "";
+const nota = d.nota ? `<div class="nota"><b>Para el examen:</b> ${d.nota}</div>` : "";
+if (d.tipo === "portada"){
+  s.classList.add("cover");
+  s.innerHTML = `<div class="big">UF${UF}</div><div class="ct">${d.t}</div><div class="sub">Lo más importante para el examen</div>
+    <ul>${d.temas.map(x => `<li>${x}</li>`).join("")}</ul>${leaf}${foot}`;
+} else {
+  let body = d.intro ? `<div class="intro">${d.intro}</div>` : "";
+  if (d.tipo === "def") body += `<div class="def">${d.def}</div>` + pts(d.puntos);
+  if (d.tipo === "lista") body += pts(d.puntos);
+  if (d.tipo === "tarjetas"){
+    const cols = d.cols || Math.min(d.tarjetas.length, 2);
+    body += `<div class="cards" style="grid-template-columns:repeat(${cols},1fr)">${d.tarjetas.map(([h, p]) => `<div class="card"><h3>${h}</h3><p>${p}</p></div>`).join("")}</div>` + pts(d.puntos);
+  }
+  if (d.tipo === "pasos"){
+    if (d.pasos.every(p => !p[1])) body += `<div class="chips">${d.pasos.map((p, i) => `<span class="chip">${i + 1}. ${p[0]}</span>`).join('<span class="arrow">→</span>')}</div>`;
+    else body += `<div class="steps" style="grid-template-columns:repeat(${d.pasos.length},1fr)">${d.pasos.map((p, i) => `<div class="step"><span class="n">${i + 1}</span><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join("")}</div>`;
+    body += pts(d.puntos);
+  }
+  if (d.tipo === "tabla"){
+    const head = d.cab.some(Boolean) ? `<tr>${d.cab.map(c => `<th>${c}</th>`).join("")}</tr>` : "";
+    body += `<table class="${d.compacta ? "compacta" : ""}">${head}${d.filas.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</table>` + pts(d.puntos);
+  }
+  body += nota;
+  const ex = (d.ex || []).length ? `<span class="exam">★ Contenido de examen</span>` : "";
+  s.innerHTML = `<div class="deco" style="width:300px;height:300px;right:-90px;top:-110px"></div><div class="deco" style="width:180px;height:180px;left:-70px;bottom:-60px;transform:rotate(90deg)"></div>
+    <div class="head"><span class="uf">UF${UF}</span><span class="uft">${T.titulo}</span>${ex}</div><h1>${d.t}</h1><div class="body" id="b">${body}</div>${foot}`;
+  const b = document.getElementById("b"), h1 = s.querySelector("h1");
+  const fits = () => { b.style.top = (h1.offsetTop + h1.offsetHeight + 18) + "px"; return b.scrollHeight <= b.clientHeight + 1; };
+  // Ajuste automático: letra lo más grande posible (hasta ×1,4) sin que el contenido se salga
+  let fs = 1.4; document.body.style.setProperty("--fs", fs);
+  while (!fits() && fs > .62){ fs -= .03; document.body.style.setProperty("--fs", fs); }
+  window.FITS = fits(); window.FS = fs;
+}
+window.READY = true;
+</script>
+</body></html>

@@ -1,0 +1,14 @@
+# Generados localmente (la versión publicada está en docs/)
+dist/
+/Preguntas_Sostenibilidad.html
+
+# Sistema / editores
+.DS_Store
+.vscode/
+__pycache__/
+
+# Material original de la asignatura: solo en local, nunca se publica
+privado/
+
+# Dependencias de las herramientas
+node_modules/
