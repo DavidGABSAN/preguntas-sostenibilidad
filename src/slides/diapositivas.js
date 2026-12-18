@@ -178,7 +178,7 @@ window.DIAPOS = {
  {tipo:"pasos", t:"Estructura del plan de sostenibilidad (1/2)", intro:"No hay una estructura fija, pero no deben faltar estos pasos:",
   pasos:[["Análisis del contexto","Actividad, antecedentes, normativa, tendencias y grupos de interés."],["Impactos y dependencias","Riesgos y oportunidades en toda la cadena de valor."],["ODS clave","Qué ODS y metas prioriza la organización."],["Objetivos y líneas estratégicas","Pocas líneas y principios generales que guían los objetivos y acciones ASG."]],
   nota:"Recuerda el orden de los 7 pasos; el 4.º son los objetivos y líneas estratégicas.", ex:["E6-04","E6-06"], old:[7,8,9,10]},
- {tipo:"pasos", t:"Estructura del plan de sostenibilidad (2/2)",
+ {tipo:"pasos", t:"Estructura del plan de sostenibilidad (2/2)", desde:5,
   pasos:[["Objetivos y acciones concretas","Objetivos <b>específicos, medibles, alcanzables, realistas y con horizonte temporal</b>, más políticas y medidas."],["Plan de comunicación","<b>Interna</b>: que los grupos internos implementen el plan. <b>Externa</b>: informar a los grupos externos."],["Seguimiento","<b>KPI</b> y valores objetivo, evaluar el desempeño, informar de los resultados y mejora continua."]],
   nota:"Los pasos 5 a 7 cierran el plan: acciones → comunicación → seguimiento.", ex:["E6-04","E6-06"], old:[11,12,13]},
  {tipo:"tarjetas", t:"Análisis de doble materialidad", intro:"La Directiva (UE) 2022/2464 exige analizar la <b>doble materialidad</b>. Un aspecto es material si:",

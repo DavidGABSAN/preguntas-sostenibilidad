@@ -83,8 +83,8 @@ if (d.tipo === "portada"){
     body += `<div class="cards" style="grid-template-columns:repeat(${cols},1fr)">${d.tarjetas.map(([h, p]) => `<div class="card"><h3>${h}</h3><p>${p}</p></div>`).join("")}</div>` + pts(d.puntos);
   }
   if (d.tipo === "pasos"){
-    if (d.pasos.every(p => !p[1])) body += `<div class="chips">${d.pasos.map((p, i) => `<span class="chip">${i + 1}. ${p[0]}</span>`).join('<span class="arrow">→</span>')}</div>`;
-    else body += `<div class="steps" style="grid-template-columns:repeat(${d.pasos.length},1fr)">${d.pasos.map((p, i) => `<div class="step"><span class="n">${i + 1}</span><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join("")}</div>`;
+    if (d.pasos.every(p => !p[1])) body += `<div class="chips">${d.pasos.map((p, i) => `<span class="chip">${i + (d.desde || 1)}. ${p[0]}</span>`).join('<span class="arrow">→</span>')}</div>`;
+    else body += `<div class="steps" style="grid-template-columns:repeat(${d.pasos.length},1fr)">${d.pasos.map((p, i) => `<div class="step"><span class="n">${i + (d.desde || 1)}</span><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join("")}</div>`;
     body += pts(d.puntos);
   }
   if (d.tipo === "tabla"){
